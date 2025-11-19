@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeenApp Web - Plataforma Educativa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">TeenApp <span>Web</span></div>
+        
+        <ul class="nav-links">
+            <li><a href="#" class="active">Inicio</a></li>
+            <li><a href="#modulos">Cursos</a></li>
+            <li><a href="#chat-section">Asistente IA</a></li>
+            <li><a href="#" onclick="abrirQuiz()" style="color: #ff9800; font-weight: bold;">⚡ Hacer Test</a></li>
+        </ul>
+
+        <div class="user-actions">
+            <div class="user-profile">
+                <span>Hola, Alex</span>
+                <div class="avatar">A</div>
+            </div>
+            <a href="login.html" class="btn-logout" title="Cerrar Sesión">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Tu espacio seguro para aprender</h1>
+            <p>Educación sobre salud y bienestar impulsada por Inteligencia Artificial. Pregunta sin miedo, aprende con confianza.</p>
+            <a href="#chat-section" class="btn-primary">Hablar con la IA</a>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="modulos" class="dashboard-grid">
+            <div class="section-header">
+                <h2>Tus Módulos de Aprendizaje</h2>
+                <p>Continúa donde lo dejaste</p>
+            </div>
+
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-icon" style="background-color: #e1f5fe; color: #0288d1;">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Salud y Bienestar</h3>
+                    <p>Conceptos básicos sobre tu bienestar físico y mental.</p>
+                    <button class="btn-secondary">Ver lección</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon" style="background-color: #f3e5f5; color: #7b1fa2;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Relaciones Sanas</h3>
+                    <p>Aprende sobre comunicación, respeto y límites.</p>
+                    <button class="btn-secondary">Ver lección</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon" style="background-color: #e0f2f1; color: #00796b;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Toma de Decisiones</h3>
+                    <p>Herramientas para evaluar riesgos y decidir mejor.</p>
+                    <button class="btn-secondary">Ver lección</button>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section id="chat-section" class="chat-interface-web">
+            <div class="chat-sidebar">
+                <h3>Historial</h3>
+                <ul>
+                    <li class="active">Consulta sobre Consentimiento</li>
+                    <li>Dudas sobre nutrición</li>
+                    <li>Ansiedad ante exámenes</li>
+                </ul>
+            </div>
+            
+            <div class="chat-main-area">
+                <div class="chat-header">
+                    <h3>Asistente Llama 2</h3>
+                    <span class="status-dot"></span> En línea
+                </div>
+
+                <div class="chat-messages">
+                    <div class="message ai">
+                        <div class="msg-content">
+                            ¡Hola Alex! Soy tu asistente virtual. ¿Tienes alguna duda sobre los módulos de hoy o quieres hablar de otro tema?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" placeholder="Escribe tu pregunta aquí...">
+                    <button class="btn-send">Enviar</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 TeenApp Project - Basado en investigación IEEE</p>
+    </footer>
+
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarQuiz()">&times;</span>
+            
+            <div class="quiz-header">
+                <h3 id="quiz-title">🧠 Test de Conocimiento</h3>
+                <p id="quiz-progress">Pregunta 1</p>
+            </div>
+
+            <div class="quiz-body">
+                <p id="question-text" class="question-text">Cargando pregunta...</p>
+                <div id="options-container" class="quiz-options"></div>
+                <div id="quiz-result" class="result-message"></div>
+                <button id="btn-next" class="btn-next" onclick="siguientePregunta()" style="display:none;">Siguiente Pregunta ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> 
+
+</body>
+</html>

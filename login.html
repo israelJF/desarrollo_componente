@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - TeenApp</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-body"> <div class="login-container">
+        
+        <div class="login-info">
+            <div class="logo-big">TeenApp</div>
+            <p>Tu compañero inteligente para aprender sobre salud y bienestar.</p>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Privado y Seguro</li>
+                <li><i class="fas fa-check-circle"></i> Asistente IA 24/7</li>
+                <li><i class="fas fa-check-circle"></i> Contenido Verificado</li>
+            </ul>
+        </div>
+
+        <div class="login-form-wrapper">
+            <h2>Bienvenido de nuevo</h2>
+            <p class="subtitle">Ingresa tus datos para continuar</p>
+
+            <form onsubmit="ingresar(event)">
+                <div class="input-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="actions">
+                    <label><input type="checkbox"> Recordarme</label>
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Entrar a la Plataforma</button>
+            </form>
+
+            <div class="register-link">
+                ¿No tienes cuenta? <a href="#">Regístrate aquí</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function ingresar(event) {
+            event.preventDefault(); // Evita recarga
+
+            // 1. Capturamos el valor del campo email
+            const emailInput = document.querySelector('input[type="email"]');
+            const email = emailInput.value;
+
+            // 2. Extraemos el nombre (lo que está antes del @)
+            // Ejemplo: si es "maria@gmail.com", tomamos "maria"
+            let nombreUsuario = email.split('@')[0];
+
+            // 3. Capitalizar la primera letra (para que se vea bonito: "Maria")
+            nombreUsuario = nombreUsuario.charAt(0).toUpperCase() + nombreUsuario.slice(1);
+
+            // 4. Guardamos ese nombre en la memoria del navegador
+            localStorage.setItem('usuarioActivo', nombreUsuario);
+
+            // 5. Redirigimos
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
